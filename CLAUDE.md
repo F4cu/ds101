@@ -54,9 +54,10 @@ npm run freshness  # list pages overdue for a freshness review
   the inline citations, each with its publication year (see "Source freshness"). Keep in
   sync when adding or changing a page's sources. Plain markdown like every other page,
   with no custom CSS or HTML.
-- **`.claude/handoff/archive/2026-07-02-wiki-build/`** — the original build brief, research digest, and execution plan
-  from when this site was generated. Historical record of how sourcing/scope decisions
-  were made, not something to keep updated going forward.
+- **`.claude/handoff/`** — local only, not in git. The original build brief, research
+  digest, and execution plan live in `archive/2026-07-02-wiki-build/` on the owner's
+  machine (and in git history before they were untracked). Historical record, not
+  something to keep updated.
 
 ## Page conventions
 
