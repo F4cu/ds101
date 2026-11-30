@@ -42,8 +42,8 @@ replicated as configuration to copy.
 
 Plain markdown pages built with [Astro Starlight](https://starlight.astro.build/).
 Diagrams are [Mermaid](https://mermaid.js.org) blocks rendered client-side via
-`astro-mermaid`. See `astro.config.mjs` for the page order and `.claude/handoff/` for
-the notes on how this was researched and put together.
+`astro-mermaid`. See `astro.config.mjs` for the page order and `.claude/handoff/archive/2026-07-02-wiki-build/`
+for the notes on how this was researched and put together.
 
 To read it locally:
 

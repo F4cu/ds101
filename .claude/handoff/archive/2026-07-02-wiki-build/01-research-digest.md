@@ -1,3 +1,9 @@
+---
+status: done
+created: 2026-07-02
+completed: 2026-07-02
+---
+
 # Research digest — design-systems-101 wiki extraction
 
 Companion to `00-original-brief.md` (the spec) and `02-execution-plan.md` (remaining steps).

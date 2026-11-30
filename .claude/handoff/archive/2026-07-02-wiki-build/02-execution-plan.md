@@ -1,3 +1,9 @@
+---
+status: done
+created: 2026-07-02
+completed: 2026-07-02
+---
+
 # Execution plan — build the design-systems-101 wiki
 
 Read `00-original-brief.md` first (authoritative spec: deliverable, page template,

@@ -1,3 +1,9 @@
+---
+status: done
+created: 2026-07-02
+completed: 2026-07-02
+---
+
 # Handoff: design-systems-101 — wiki extraction
 
 **Task type:** one-off generation (not recurring — build once, hand-edit after).

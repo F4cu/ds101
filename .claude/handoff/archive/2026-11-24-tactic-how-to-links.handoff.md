@@ -1,6 +1,7 @@
 ---
 status: done
 created: 2026-11-24
+completed: 2026-11-25
 ---
 
 # Handoff: how-to links to Design System Tactics
