@@ -1,6 +1,6 @@
 ---
 title: Risk Management
-reviewed: 2026-07-02
+reviewed: 2026-12-02
 reviewIn: 6
 ---
 
@@ -23,8 +23,8 @@ Time and attention are scarce. An over-documented badge burns the same hours tha
 The design-system-ops notes ([`knowledge-notes/component-bestiary-reference.md`](https://github.com/murphytrueman/design-system-ops/blob/main/knowledge-notes/component-bestiary-reference.md)) borrow a mechanic from a companion project, the Component Bestiary, which catalogs UI components as D&D-style creatures. A **Challenge Rating (CR)** ranks *implementation danger*, not visual complexity. A high-CR component "is not necessarily large or visually complex — it is dangerous to implement incorrectly."
 
 - **Badges, CR 1–2**: misuse creates minor inconsistency, so basic usage guidelines are enough.
-- **Modals, CR 5–7**: misuse causes real user harm through accessibility regressions.
-- **Date pickers and data tables, CR 7–9**: these should trigger a mandatory [accessibility audit](/ds101/accessibility/) before release.
+- **Modals, CR 5–6**: misuse causes real user harm through accessibility regressions.
+- **Date pickers and data tables, CR 7+**: these should trigger a mandatory [accessibility audit](/ds101/accessibility/) before release.
 
 ## Practices
 
@@ -86,12 +86,12 @@ The same scoping shows up in product UI. AWS Cloudscape's [user-authorized actio
 
 ### Add one connection at a time
 
-[Romina Kavcic](https://learn.thedesignsystem.guide/p/5-mcp-connections-every-design-system) makes the adoption-side argument: "With MCP, you control exactly what data and tools AI can access. It's not about giving AI free rein, but about creating specific, controlled bridges." Her advice: "Start small: Pick one tool, set up MCP, and automate one repetitive task. Once you see the value, expand from there." She suggests starting with Figma. Each bridge she names is scoped to one job:
+[Romina Kavcic](https://learn.thedesignsystem.guide/p/5-mcp-connections-every-design-system) makes the adoption-side argument: "With MCP, you control exactly what data and tools AI can access. It's not about giving AI free rein, but about creating specific, controlled bridges…" Her advice: "Start small: Pick one tool, set up MCP, and automate one repetitive task. Once you see the value, expand from there." She suggests starting with Figma. Each bridge she names is scoped to one job:
 
 - **Figma**: reads components, tokens, and variants for spec generation and token review.
 - **Mintlify**: turns published docs into a searchable knowledge base without leaving the editor.
 - **GitHub**: reviews pull requests (PRs) and diffs token definitions to catch design-code drift (see [Dependency observability](/ds101/dependency-observability/)).
-- **GitLab**: manages issues, merge requests, and CI pipelines through AI workflows.
+- **GitLab** (which she labels experimental): manages issues, merge requests, and CI pipelines through AI workflows.
 - **PostHog**: checks design decisions against real adoption and conversion data (see [Adoption Metrics](/ds101/adoption-metrics/)).
 - **Slack**: makes chat history searchable for decision tracking and adoption signals.
 

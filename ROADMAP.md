@@ -4,8 +4,8 @@ Updated: 2026-12-02
 
 ## Next
 
-1. Freshness pass on `agentic-workflows` and `risk-management` (due 2027-01-02) with `/freshness-check`.
-2. Freshness pass on the 11 AI-section pages due March 2027.
+1. Freshness pass on the 11 AI-section pages due March 2027.
+2. Fix the CI trust-tier attribution on `agent-ci-pipelines`: it credits the tiers to Kavcic, but the cited write-up doesn't name who wrote them.
 
 ## Ideas
 
@@ -13,6 +13,7 @@ Updated: 2026-12-02
 
 ## Done
 
+- Freshness pass on Agentic Workflows and Risk Management: attribution, threshold, example and CR-band fixes (2026-12-02).
 - Handoffs made local-only, matching the global handoff convention (2026-11-30).
 - Migration Guides page (2026-11-26).
 - System Principles and Rigidity and Flexibility strategy pages (2026-11-26).
@@ -22,4 +23,3 @@ Updated: 2026-12-02
 - Design System Tactics how-to links and method glossary entries (2026-11-24/25).
 - Platform Divergence: modal vs bottom sheet contract example (2026-11-25).
 - Ben Callahan added as a source: AI survey and poll findings across several pages (2026-11-24).
-- Component Lifecycle: intake walkthrough, GOV.UK contribution criteria, snowflake-to-recipe path (2026-11-22/23).

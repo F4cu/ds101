@@ -476,7 +476,7 @@ and describes tools or examples that have since changed. Older sources used only
 ## Agent CI Pipelines
 
 - [GitHub, "Safe Outputs"](https://github.github.com/gh-aw/reference/safe-outputs/), living doc — GitHub Agentic Workflows documentation
-- [Sil Bormüller, "Your Design System Is Not Ready for AI Agents"](https://www.intodesignsystems.com/blog/design-system-not-ready-for-ai-agents), 2026 — conference write-up carrying Romina Kavcic's CI trust-tier framework, Jan Six's GitHub Primer safe-outputs example, and Diana Wolosin's Indeed pipeline figures, from the AI Design Systems Conference 2026
+- [Sil Bormüller, "Your Design System Is Not Ready for AI Agents"](https://www.intodesignsystems.com/blog/design-system-not-ready-for-ai-agents), 2026 — conference write-up carrying the auto-merge / draft PR / suggest-only trust tiers (not attributed to a speaker), Romina Kavcic's "level three" quote, Jan Six's GitHub Primer safe-outputs example, and Diana Wolosin's Indeed pipeline figures, from the AI Design Systems Conference 2026
 - Murphy Trueman, `design-system-ops` — `knowledge-notes/ai-readiness.md`. Living doc.
 
 ## Agent Evals

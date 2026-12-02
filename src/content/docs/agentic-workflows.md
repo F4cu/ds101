@@ -1,6 +1,6 @@
 ---
 title: Agentic Workflows
-reviewed: 2026-07-02
+reviewed: 2026-12-02
 reviewIn: 6
 ---
 
@@ -14,11 +14,11 @@ Agentic workflows are a coordination problem, not a capability problem. When you
 
 ## The problem
 
-Two voices point at the same failure from different angles. The design-system-ops orchestration guide ([`knowledge-notes/agent-orchestration-guide.md`](https://github.com/murphytrueman/design-system-ops/blob/main/knowledge-notes/agent-orchestration-guide.md)) warns: "Never silently skip a failed step — a skipped audit is worse than a failed audit because the consumer assumes the audit passed." That's opacity without accountability. [Romina Kavcic](https://learn.thedesignsystem.guide/p/should-you-build-an-agent-for-your) comes at it from cost: "find the simplest solution possible, and only increase complexity when needed." Complexity without payoff on one side, hidden failures on the other: both come from building the automation before designing the coordination.
+Two voices point at the same failure from different angles. The design-system-ops orchestration guide ([`knowledge-notes/agent-orchestration-guide.md`](https://github.com/murphytrueman/design-system-ops/blob/main/knowledge-notes/agent-orchestration-guide.md)) warns: "Never silently skip a failed step — a skipped audit is worse than a failed audit because the consumer assumes the audit passed." That's opacity without accountability. [Romina Kavcic](https://learn.thedesignsystem.guide/p/should-you-build-an-agent-for-your) comes at it from cost, quoting Anthropic's "Building Effective Agents" guide: "find the simplest solution possible, and only increase complexity when needed." Complexity without payoff on one side, hidden failures on the other: both come from building the automation before designing the coordination.
 
 ## Choosing an orchestration pattern
 
-First decide whether the task needs an agent at all. Kavcic's test: if a task follows the same steps every time, you want a workflow, not an agent. And if a run saves less than $0.10 of human time, an agent doesn't pay for itself.
+First decide whether the task needs an agent at all. Kavcic's test: if a task follows the same steps every time, you want a workflow, not an agent. She also puts a price on it: if a run saves less than $0.10 of human time, use a workflow. An agent starts to make economic sense above $1.00 a run.
 
 <div class="mermaid-wrap">
 
@@ -27,7 +27,7 @@ graph LR
   A[New task to automate] --> B{Same steps<br>every time?}
   B -- Yes --> C[Workflow, not agent<br>pick an orchestration pattern]
   B -- No, needs judgment --> D{Saves enough per run<br>to justify the cost?}
-  D -- No --> E[Don't automate it]
+  D -- No --> C
   D -- Yes --> F{Mistake cheap<br>to catch and undo?}
   F -- Yes --> G[Agent runs on its own<br>logged, spot-checked]
   F -- No --> H[Agent stops at a human gate<br>a person approves the action]
@@ -43,7 +43,7 @@ Agents run in order, each feeding the next (Component Generator → Description 
 
 ### Parallel agents
 
-Agents run at once on separate pieces of the same task, like an Accessibility Auditor and a Performance Auditor working on the same component. The guide calls this a parallel fan-out. It trades the chain's slowness for a new cost: someone has to reconcile what each branch found.
+Agents run at once on the same input, like a Token Auditor, an Accessibility Auditor and a Naming Auditor all checking the same component source. The guide calls this a parallel fan-out. It trades the chain's slowness for a new cost: someone has to reconcile what each branch found.
 
 ### Supervisor
 
@@ -57,7 +57,7 @@ A generator paired with a reviewer that sends work back. The guide calls it the 
 
 ### Set autonomy per action, not per agent
 
-How much review an action needs depends on what it does, not on which agent does it. [Kavcic](https://www.intodesignsystems.com/blog/design-system-not-ready-for-ai-agents) sorts agent changes by confidence and risk: a lint fix or a doc typo can merge on its own, a token update opens a draft pull request (PR) a person merges, and a new API or breaking change is only ever a suggestion. [Agent CI Pipelines](/ds101/agent-ci-pipelines/) covers how a pipeline enforces those tiers. The design-system-ops orchestration guide builds the checkpoints into each chain as **human gates**, spelled out in the chain's definition rather than left to the agent's judgment.
+How much review an action needs depends on what it does, not on which agent does it. [Sil Bormüller's](https://www.intodesignsystems.com/blog/design-system-not-ready-for-ai-agents) write-up of the AI Design Systems Conference 2026 sorts agent changes by confidence and risk: a lint fix or a doc typo can merge on its own, a token update opens a draft pull request (PR), and a new API or breaking change is only ever a suggestion. Kavcic, quoted in the same write-up, frames autonomy as levels an agent earns, like a career: "Some decisions will never go past level three because they'll always need human judgment." [Agent CI Pipelines](/ds101/agent-ci-pipelines/) covers how a pipeline enforces those tiers. The design-system-ops orchestration guide builds the checkpoints into each chain as **human gates**, spelled out in the chain's definition rather than left to the agent's judgment.
 
 Atlassian's [AI PDLC Playbook](https://atlassianblog.wpengine.com/wp-content/uploads/2026/11/ai-pdlc-playbook.pdf) calls the line between the two a **decision boundary** and defines one with four questions: what the agent can do, what evidence it must provide, when a person steps in, and what happens when the evidence isn't enough. In its security example, agents investigate vulnerabilities, propose fixes, and run the tests. Engineers decide whether each fix is safe to merge, and a fix without enough evidence stays unapproved until someone supplies it.
 
