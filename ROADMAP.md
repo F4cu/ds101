@@ -5,7 +5,6 @@ Updated: 2026-12-02
 ## Next
 
 1. Freshness pass on the 11 AI-section pages due March 2027.
-2. Fix the CI trust-tier attribution on `agent-ci-pipelines`: it credits the tiers to Kavcic, but the cited write-up doesn't name who wrote them.
 
 ## Ideas
 

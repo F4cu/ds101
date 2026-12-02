@@ -16,7 +16,7 @@ reviewIn: 6
 
 Give an agent the same write permissions a human contributor has, and a bad output stops being a draft someone reviews. It's already in the system. [GitHub's security design for its agentic-workflows product](https://github.github.com/gh-aw/reference/safe-outputs/) states the problem plainly: an agent that can act directly on a repository is one prompt injection or misconfiguration away from an unauthorized change.
 
-Romina Kavcic names the same failure from the design-system side. Without a gate, an agent's confidence and the system's actual risk tolerance have nothing to do with each other. A low-risk lint fix and a breaking token change get the same treatment. Either everything needs a human (and the automation isn't worth building), or nothing does (and a breaking change slips through). Source: Kavcic describing her CI trust tiers at the AI Design Systems Conference 2026, [via Sil Bormüller, "Your Design System Is Not Ready for AI Agents"](https://www.intodesignsystems.com/blog/design-system-not-ready-for-ai-agents).
+[Sil Bormüller's](https://www.intodesignsystems.com/blog/design-system-not-ready-for-ai-agents) write-up of the AI Design Systems Conference 2026 describes the same failure from the design-system side: an agent "starts merging PRs, updating tokens and modifying component APIs. Some of those changes are fine. Others needed a human decision that never happened." Romina Kavcic, quoted there, frames autonomy as levels an agent earns, like a career: "Some decisions will never go past level three because they'll always need human judgment." Without a gate, a low-risk lint fix and a breaking token change get the same treatment. Either everything needs a human (and the automation isn't worth building), or nothing does (and a breaking change slips through).
 
 ## Practices
 
@@ -28,7 +28,7 @@ Jan Six's team applies this to GitHub's own Primer design system. Agentic workfl
 
 ### Assign trust tiers per change, not per agent
 
-[Kavcic's](https://www.intodesignsystems.com/blog/design-system-not-ready-for-ai-agents) version of per-action autonomy, applied to what CI may do with an agent's output, sorts changes into three tiers by confidence and risk:
+[Bormüller's write-up](https://www.intodesignsystems.com/blog/design-system-not-ready-for-ai-agents) applies per-action autonomy to what CI may do with an agent's output. It sorts changes into three tiers by confidence and risk:
 
 <div class="mermaid-wrap">
 
@@ -36,7 +36,7 @@ Jan Six's team applies this to GitHub's own Primer design system. Agentic workfl
 graph TD
   A[Agent proposes a change] --> B{Confidence and risk}
   B -- High confidence, low risk --> C[Auto-merge<br/>lint fixes, doc typos, a11y labels]
-  B -- Medium confidence --> D[Draft PR<br/>human hits merge<br/>token updates, description changes]
+  B -- Medium confidence --> D[Draft PR<br/>token updates, description changes]
   B -- Low confidence or high impact --> E[Suggest-only<br/>never becomes mergeable<br/>new APIs, breaking changes, governance]
 ```
 
@@ -48,7 +48,7 @@ The tier follows the *change*, not the agent. The same agent can land in auto-me
 
 The design-system-ops notes ([`knowledge-notes/ai-readiness.md`](https://github.com/murphytrueman/design-system-ops/blob/main/knowledge-notes/ai-readiness.md)) treat stale docs as something a pipeline should catch on its own: "a scheduled process (CI pipeline, GitHub Action, or recurring skill run) compares the component's current prop interface against its documented props. Mismatches are surfaced as findings, not silently ignored."
 
-Kavcic widens the inputs: a drift-scoring engine fed by "Figma API, CI hooks, and usage analytics" flags inconsistencies and opens the fix as a pull request automatically. It's the same read-only shape applied to drift. The engine proposes and doesn't merge, and the PR's tier depends on what kind of drift it fixes.
+Kavcic widens the inputs: a drift-scoring engine fed by "Figma API, CI hooks and usage analytics" flags inconsistencies and opens the fix as a pull request automatically. It's the same read-only shape applied to drift. The engine proposes and doesn't merge, and the PR's tier depends on what kind of drift it fixes.
 
 ### Feed the pipeline structured metadata
 
