@@ -7,7 +7,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const DOCS = 'src/content/docs';
-const SKIP = new Set(['index.md', 'glossary.md', 'references.md']);
+const SKIP = new Set(['index.md', 'glossary.md', 'citations.md']);
 const soonArg = process.argv.indexOf('--soon');
 const soonDays = soonArg > -1 ? Number(process.argv[soonArg + 1]) : 30;
 
