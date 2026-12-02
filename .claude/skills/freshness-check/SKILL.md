@@ -21,7 +21,7 @@ dated is a judgment call, and every change still has to follow the sourcing rule
 
 ### 1. Collect the claims worth checking
 
-Read the page and its section in `references.md`. List only the claims that can go
+Read the page and its section in `citations.md`. List only the claims that can go
 stale, in order of risk:
 
 1. **Tool and spec behavior**: Figma features, token formats, APIs, agent setups,
@@ -46,11 +46,11 @@ For each source behind a listed claim, use WebFetch to open it and note:
 - **Superseded by the source itself**: a deprecation notice, an archived repo, a
   "this post is out of date, see…" note, or a new major version.
 - **Date**: check `datePublished` or `firstPublishedAt`, not the modified date, and
-  compare with the year in `references.md`.
+  compare with the year in `citations.md`.
 
 ### 3. Look for newer material, inside the source pool
 
-Build the pool from `references.md` (authors and organizations) before searching.
+Build the pool from `citations.md` (authors and organizations) before searching.
 Then:
 
 - **Authors already cited on this page**: search their blog or site for newer
@@ -110,7 +110,7 @@ Only when the user asks you to apply changes:
 
 - Edit the page following `CLAUDE.md`, and run the `ux-writing-review` skill on the
   edited sections.
-- Update `references.md`: new year, or a `` `Dated` `` tag with a short note.
+- Update `citations.md`: new year, or a `` `Dated` `` tag with a short note.
 - Set the page's `reviewed` frontmatter to today's date. Also do this when the user
   confirms that a page with no findings has been reviewed. Don't change `reviewIn`
   unless the user asks.
