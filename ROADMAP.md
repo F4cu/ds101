@@ -9,7 +9,6 @@ Updated: 2026-12-02
 
 ## Ideas
 
-- Refresh README: it still describes "five Parts"; the site now has ten sidebar groups.
 - Decide which topic gaps to cover next (no gap analysis done yet).
 
 ## Done

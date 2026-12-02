@@ -12,9 +12,9 @@ projects it cites.
 
 ## What this is
 
-A learning path in five Parts — Foundations; Governance & Contribution; Adoption &
-Documentation; Communicating Value & Business Alignment; AI & Agentic Systems — plus a
-glossary and a consolidated references page. The foundational pages are grounded in one
+A learning path in nine sections — Strategy; Foundations; Components; Operating Model;
+Lifecycle & Releases; Health; Business; AI-Ready System; Working with Agents — plus a
+Reference section with a glossary and a consolidated citations page. The foundational pages are grounded in one
 real toolkit's knowledge notes —
 [`murphytrueman/design-system-ops`](https://github.com/murphytrueman/design-system-ops)
 — used as evidence for general principles, not copied as a template. From there the
@@ -30,7 +30,7 @@ System Model to design systems; and, for the AI section,
 [Murphy Trueman](https://blog.murphytrueman.com/), and
 [Shane P Williams](https://designsystemscollective.substack.com/), three people writing
 independently about AI and design systems today. Every claim is
-attributed to the specific source it came from — see the [references page](https://f4cu.github.io/ds101/references/)
+attributed to the specific source it came from — see the [citations page](https://f4cu.github.io/ds101/citations/)
 for the full list, or [start here](https://f4cu.github.io/ds101/) for the sourcing philosophy in more
 detail.
 
